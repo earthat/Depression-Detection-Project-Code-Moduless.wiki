@@ -49,9 +49,8 @@ These libraries address the preprocessing of EEG data starting from signal extra
 
 The `SignalExtraction` class contains methods for pre-processing EEG data along with other data included with the signal. CDSs fulfill several significant functions associated with the processing of several kinds of important data. The `fn_signal_extraction_openneuro` and `fn_signal_extraction_predict_d006` functions convert the EEG data from the MATLAB (`*.mat`) files into NumPy variables concerning the signal tolerance with respect to the file arrangement as well as selected channels. Ultimately, in the `fn_label_extraction_openneuro` function, there is a special DataFrame which parses the BDI scores and labels with the help of the number of the participant. A `read_mat_iterator` and a `read_mne_iterator` methods construct the common recorders for MATLAB and MNE files by folders. They use `scipy.io.loadmat`, `mne.Signals`. The loaded raw EEG signals are processed using `load()` while the signals' metadata and BDI labels of the subjects are obtained through the `read.csv()` function from the `pd` package. Regarding the second part of input data, the following methods are used to extract the participant information and the electrode coordinates from the metadata files, namely `participants.tsv` and `electrodes.tsv`. In the process of data acquisition and analysis in psychiatry and EEG, fault handling during the processing is based on the try-except blocks, resulting in rich experience gained in the usage of the described system.
 
-![image]()
 
-<img src="https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/c37214ba-bd80-4403-b5da-533f286a8f5f"  width="800" height="800">
+<img src="https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/c37214ba-bd80-4403-b5da-533f286a8f5f"  width="400" height="400">
 
 **Figure 2:** Pre-Processing for Signal Extraction
 
@@ -70,6 +69,8 @@ The `SignalProcessing` class is responsible for the raw EEG data and metadata pr
 The `TrainingData` class is responsible for making training data ready for the training of machine learning models; it transforms pre-processed EEG signals into training data tuples. The `signal_to_trainingData` method unpacks each signal tuple; this tuple contains the subject ID, processed signal slices, emitted adjacency distance matrix, BDI score, and BDI label. It walks through each slice of the signal, pairing it with the adjacency matrix and the BDI label, and making a tuple of it. This makes certain that each signal slice corresponds with its right metadata to make it easier to use methods of supervised learning. `signal_to_trainingData` is utilized for traversing the signal tuples by `trainingData_iterator` in a list. Altogether these methods help prepare EEG data to enhance the training process.
 
 ![image](https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/7930eb29-fdb9-427a-873d-46d87456557b)
+
+
 **Figure 4:** Pre-Processing Data for Model Training
 
 
@@ -79,7 +80,7 @@ The `TrainingData` class is responsible for making training data ready for the t
 
 It takes a dataset X, gets BDI labels along with adjacency matrices and signal slices of the data, and only after that explores and describes the distribution of the BDI labels. The respective elements of the tuples in X, notably the BDI labels, are the parameters considered in creating the distribution plot.
 
-![image](https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/2500dd68-df18-4857-a638-258a2b56973e)
+<img src="https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/2500dd68-df18-4857-a638-258a2b56973e"  width="400" height="400">
 **Figure 5:** Plot for Distribution of BDI Labels
 
 
@@ -116,7 +117,8 @@ These plots demonstrate the method of downsampling a signal that has a higher sa
 
 The adjacency distance matrices are presented in the form of heat maps, which are quite helpful in visualizing the spatial relations and distances in the graph constituted by the nodes. These heatmaps incorporate the distances to scale where darker shades of the color represent smaller distances or perhaps strong associations, while the lighter shades represent larger distances or weak associations.
 
-![image](https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/0b824b5f-3daa-4644-8d7b-f21cba400eac)
+
+<img src="https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/0b824b5f-3daa-4644-8d7b-f21cba400eac"  width="400" height="400">
 **Figure 10:** Adjacency Matrix
 
 
