@@ -81,6 +81,7 @@ The `TrainingData` class is responsible for making training data ready for the t
 It takes a dataset X, gets BDI labels along with adjacency matrices and signal slices of the data, and only after that explores and describes the distribution of the BDI labels. The respective elements of the tuples in X, notably the BDI labels, are the parameters considered in creating the distribution plot.
 
 <img src="https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/2500dd68-df18-4857-a638-258a2b56973e"  width="400" height="400">
+
 **Figure 5:** Plot for Distribution of BDI Labels
 
 
