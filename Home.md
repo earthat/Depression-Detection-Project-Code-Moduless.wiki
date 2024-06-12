@@ -1,28 +1,127 @@
-## 1. Introduction
+# Depression Detection Using EEG by Advanced Graphical Deep Learning
 
-Major depressive disorder (MDD), a common psychiatric illness, frequently presents with symptoms like anxiety, irritability, and insomnia. Self-harm behaviours, including suicide, have been linked to moderate to severe depression. Presently, the clinical diagnosis of depression mostly depends on specialist physician interviews and several psychiatric rating measures, such the Patient Health Questionnaire-9 items (PHQ-9), Back Depression Inventory (BDI), and Hamilton Depression Scale (HAMD).
+## Introduction
 
-Electroencephalography (EEG) is widely utilized in clinical settings for disease diagnosis because of its high temporal resolution, non-invasiveness, and inexpensive data-gathering costs. Research in psychological and cognitive sciences has demonstrated that EEG signals can provide insights into a wide range of psychological and cognitive functions. Prior research has utilized approaches such as dimensionality reduction or extraction of frequency band signals as features, followed by the application of machine learning algorithms as classifiers to carry out certain tasks. However, the efficacy of these methods is highly dependent on the precision of the chosen features, and there is no connection between the classifier and the pre-existing features.
+Major depressive disorder (MDD), a common psychiatric illness, frequently presents with symptoms like anxiety, irritability, and insomnia. Self-harm behaviors, including suicide, have been linked to moderate to severe depression. Presently, the clinical diagnosis of depression mostly depends on specialist physician interviews and several psychiatric rating measures such as the Patient Health Questionnaire-9 items (PHQ-9), Beck Depression Inventory (BDI), and Hamilton Depression Scale (HAMD).
 
-EEG Signals that exhibit significant levels of unpredictability and nonlinearity provide difficulties for conventional approaches in efficiently extracting information. Currently, deep learning technology has demonstrated exceptional performance in image recognition, natural language processing, and other domains, utilizing its strong ability to fit nonlinear data and its advantages in end-to-end learning. Previous works tend to apply deep learning techniques on EEG information for several applications such as emotional recognition, movement imagery, and disease identification. Many research have attempted to obtain prominent biomarkers by analyzing signals obtained from EEG for the intent of diagnosing depression.
+Electroencephalography (EEG) is widely utilized in clinical settings for disease diagnosis because of its high temporal resolution, non-invasiveness, and inexpensive data-gathering costs. Research in psychological and cognitive sciences has demonstrated that EEG signals can provide insights into a wide range of psychological and cognitive functions. Prior research has utilized approaches such as dimensionality reduction or extraction of frequency band signals as features followed by the application of machine learning algorithms as classifiers to carry out certain tasks. However, the efficacy of these methods is highly dependent on the precision of the chosen features, and there is no connection between the classifier and the pre-existing features.
 
-The utilized deep learning techniques can be roughly classified into two categories: Such as, CNN-based (Convolutional Neural Network) and GNN-based (Graph Neural Network). CNN-based algorithms treat EEG signals as images and use different kinds of filters known as convolutional kernels to learn about them. However, these algorithms do not allow enough consideration for the dependency between the channels. On the other hand, the methods based on GNN stands for Graph Neural Networks transform the EEG signals into data graph. They use precalculated adjacency matrices to display the relations between sundry channels. These approaches treat multiple channels’ relationships with a spatial structure at a given time to facilitate features extraction linked in the different channels. However, pre-calculated techniques work only for fixed adjacency matrices, and they cannot reflect the changes in the specific brain networks and dynamical changes in the connections. People become sad and small-world networks get changed during the rapid eye movement sleep.
+EEG signals, which exhibit significant levels of unpredictability and nonlinearity, provide challenges for conventional approaches in efficiently extracting information. Currently, deep learning technology has demonstrated exceptional performance in image recognition, natural language processing, and other domains by utilizing its strong ability to fit nonlinear data and its advantages in end-to-end learning. Previous works tend to apply deep learning techniques on EEG information for several applications such as emotional recognition, movement imagery, and disease identification. Many research studies have attempted to obtain prominent biomarkers by analyzing signals obtained from EEG for the intent of diagnosing depression.
 
-### 1.1 Challenges
+The utilized deep learning techniques can be roughly classified into two categories: CNN-based (Convolutional Neural Network) and GNN-based (Graph Neural Network). CNN-based algorithms treat EEG signals as images and use different kinds of filters known as convolutional kernels to learn about them. However, these algorithms do not allow enough consideration for the dependency between the channels. On the other hand, methods based on GNN transform the EEG signals into data graphs. They use pre-calculated adjacency matrices to display the relations between sundry channels. These approaches treat multiple channels’ relationships with a spatial structure at a given time to facilitate features extraction linked in the different channels. However, pre-calculated techniques work only for fixed adjacency matrices, and they cannot reflect the changes in the specific brain networks and dynamic changes in the connections. People become sad and small-world networks get changed during the rapid eye movement sleep.
 
-The current GNN-based algorithms continue to encounter the following obstacles. 
-- To begin with, there are differences in the brain networks among individuals, and the neural systems of the human brain are quite intricate. Existing techniques are inadequate in precisely constructing detailed brain network topological structures, especially when it comes to mimicking the dynamic changes of the brain network. 
-- Furthermore, the current research has not incorporated the temporal dependency information of brain networks.
+### Challenges
 
-## 2. Data Description
+The current GNN-based algorithms continue to encounter the following obstacles:
+1. Differences in the brain networks among individuals and the neural systems of the human brain are quite intricate. Existing techniques are inadequate in precisely constructing detailed brain network topological structures, especially when it comes to mimicking the dynamic changes of the brain network.
+2. The current research has not incorporated the temporal dependency information of brain networks.
 
-The resting-state depression EEG dataset was got from the University of New Mexico. The subjects sampled were from a class contending with the Beck Depression Inventory (BDI) administered to an introductory psychology class at the Arizona State University. All subjects volunteered their informed consent after getting the Institutional Review Board approval from Arizona State University. It included 122 participants, of which 46 can be classified as depressed according to the BDI or have signals of depression. The subjects’ BDI ratings were also unchanged in the testing and experimental evaluation phase. The information collected during the experiment include the participant’s age, sex, the Beck Depression Inventory Score, Spielberger Trait Anxiety Inventory Score and last but not the least the scores of both the cognitive and affective subscales. The EEG data was obtained by utilizing 66 Ag/AgCl electrodes. The bandpass filtering was configured to range from 0.5Hz to 100Hz, and the sampling rate was set at 500Hz. The impedance was maintained below 10k. We chose 63 participants for our trial, consisting of 33 individuals diagnosed with depression and 30 individuals who are in good condition. The dataset can be found at [link](https://openneuro.org/datasets/ds003478/versions/1.1.0)
+## Data Description
 
-## 3. Data Pre-processing 
+The resting-state depression EEG dataset was obtained from the University of New Mexico. The subjects sampled were from a class contending with the Beck Depression Inventory (BDI) administered to an introductory psychology class at Arizona State University. All subjects volunteered their informed consent after getting the Institutional Review Board approval from Arizona State University. It included 122 participants, of which 46 can be classified as depressed according to the BDI or have signs of depression. The subjects’ BDI ratings were also unchanged in the testing and experimental evaluation phase. The information collected during the experiment included the participant’s age, sex, the Beck Depression Inventory Score, Spielberger Trait Anxiety Inventory Score, and the scores of both the cognitive and affective subscales. The EEG data was obtained using 66 Ag/AgCl electrodes. The bandpass filtering was configured to range from 0.5Hz to 100Hz and the sampling rate was set at 500Hz. The impedance was maintained below 10kΩ. We chose 63 participants for our trial consisting of 33 individuals diagnosed with depression and 30 individuals who are in good condition. The dataset can be found at [OpenNeuro](https://openneuro.org/datasets/ds003478/versions/1.1.0).
 
-### a. Importing Libraries
+## Data Pre-processing
 
-"sys" is for system-specific arguments and functions, simplifying the issue of file paths. Numpy carries out arithmetic operations and array operations. Pandas is for working with participants’ data and electrode locations in tabular format. ‘MNE’ is used for analysis of EEG data among other functionalities as it supports raw data reading and adjustments. ‘os’ is helpful for directory and file operations which are potentially used in iteration of data files. SciPy. io and SciPy. Folder and signal are required for loading. ‘Partial’ reduces the verbosity of repetitious function parameters by enabling partial construction of the function. Matplotlib is used for plotting, it involves creating heat maps and signal plots among others. Thus, the array data in the HDF5 format is processed and stored in h5py, which makes working with the obtained data highly efficient. The objects created using Python can be serialized and deserialized by pickling, which comes handy when it is required to store and load previously pre-processed data structures. Combined, these libraries address the preprocessing of EEG data starting from signal extraction, filtering, and augmentation of the data along with data storing.
+### Importing Libraries
 
-![Figure 1: Importing Libraries]
-[Depression_detection.docx](https://github.com/user-attachments/files/15804384/Depression_detection.docx)
+- `sys`: For system-specific arguments and functions, simplifying the issue of file paths.
+- `numpy`: For arithmetic operations and array operations.
+- `pandas`: For working with participants’ data and electrode locations in tabular format.
+- `mne`: For analysis of EEG data among other functionalities as it supports raw data reading and adjustments.
+- `os`: For directory and file operations, potentially used in iteration of data files.
+- `scipy.io` and `scipy.signal`: Required for loading and processing signals.
+- `functools.partial`: Reduces the verbosity of repetitious function parameters by enabling partial construction of the function.
+- `matplotlib`: For plotting, including creating heat maps and signal plots.
+- `h5py`: For processing and storing array data in the HDF5 format.
+- `pickle`: For serializing and deserializing Python objects, useful for storing and loading previously pre-processed data structures.
+
+These libraries address the preprocessing of EEG data starting from signal extraction, filtering, augmentation of the data, and data storing.
+
+**Figure 1:** Importing Libraries
+
+### Signal Extraction
+
+The `SignalExtraction` class contains methods for pre-processing EEG data along with other data included with the signal. CDSs fulfill several significant functions associated with the processing of several kinds of important data. The `fn_signal_extraction_openneuro` and `fn_signal_extraction_predict_d006` functions convert the EEG data from the MATLAB (`*.mat`) files into NumPy variables concerning the signal tolerance with respect to the file arrangement as well as selected channels. Ultimately, in the `fn_label_extraction_openneuro` function, there is a special DataFrame which parses the BDI scores and labels with the help of the number of the participant. A `read_mat_iterator` and a `read_mne_iterator` methods construct the common recorders for MATLAB and MNE files by folders. They use `scipy.io.loadmat`, `mne.Signals`. The loaded raw EEG signals are processed using `load()` while the signals' metadata and BDI labels of the subjects are obtained through the `read.csv()` function from the `pd` package. Regarding the second part of input data, the following methods are used to extract the participant information and the electrode coordinates from the metadata files, namely `participants.tsv` and `electrodes.tsv`. In the process of data acquisition and analysis in psychiatry and EEG, fault handling during the processing is based on the try-except blocks, resulting in rich experience gained in the usage of the described system.
+
+**Figure 2:** Pre-Processing for Signal Extraction
+
+### Signal Processing
+
+The `SignalProcessing` class is responsible for the raw EEG data and metadata processing. To remove the undesired frequency components from the stream, it provides bandpass and notch filtration techniques. Thus, the method called `resample` reduces the computing effort as the signal is brought down to a lower frequency, and therefore, a considerable amount of information is not lost. Data augmentation transforms signal data into higher-order tensors for analysis. The `tensor_generator` method segments signals into time slices then arranges the data into tensors for further analysis. Given that we want to achieve uniform analysis, distance matrices are computed from the electrode coordinate data by the `AdjMatrix` method and then normalized. The `to_bdi_label` technique converts the obtained BDI scores into categorical labels, which are useful for categorization. Last but not least, the `to_h5` method effectively stores and re-imports pre-processed data I/O: subject ID, signal arrays, labels, and frequencies with HDF5 format. The former methods help in the preparation of the EEG data for either machine learning modeling or for statistical analysis of mental health facets.
+
+**Figure 3:** Pre-Processing for Signal
+
+### Data Preparation for Model Training
+
+The `TrainingData` class is responsible for making training data ready for the training of machine learning models; it transforms pre-processed EEG signals into training data tuples. The `signal_to_trainingData` method unpacks each signal tuple; this tuple contains the subject ID, processed signal slices, emitted adjacency distance matrix, BDI score, and BDI label. It walks through each slice of the signal, pairing it with the adjacency matrix and the BDI label, and making a tuple of it. This makes certain that each signal slice corresponds with its right metadata to make it easier to use methods of supervised learning. `signal_to_trainingData` is utilized for traversing the signal tuples by `trainingData_iterator` in a list. Altogether these methods help prepare EEG data to enhance the training process.
+
+**Figure 4:** Pre-Processing Data for Model Training
+
+## Data Visualizations
+
+### BDI Plot
+
+It takes a dataset X, gets BDI labels along with adjacency matrices and signal slices of the data, and only after that explores and describes the distribution of the BDI labels. The respective elements of the tuples in X, notably the BDI labels, are the parameters considered in creating the distribution plot.
+
+**Figure 5:** Plot for Distribution of BDI Labels
+
+### Bandpass Filtering
+
+The plots show the impact of bandpass filtering to a synthetic signal. The original signal refers to the raw data obtained from the instrument under test, while the filtered signal refers to the desired band signal of 1 Hz to 50 Hz, leaving out all the high-frequency noise and other unwanted high-frequency signals which are not relevant to the analysis.
+
+**Figure 6:** Bandpass Filtering for Original and Filtered Signal
+
+### Notch Filter
+
+The time domain graph shows the timeline of the original signal waveform and the notched signal waveform. Applying the notch filter for the 50 Hz removes the peak of the signal almost completely, thus cleaning the signal from the 50 Hz interference. The other Notch filter frequency response graph depicts the magnitude response of the notch filter. It learns how the filter works by reducing the specified frequencies. As for 50 Hz, one can see on the plot that this filter effectively reduces this specific frequency as other frequencies seem nearly unchanged.
+
+**Figure 7:** Notch Filter with respect to amplitude and Frequency
+
+### Signal Plot
+
+These plots demonstrate the method of downsampling a signal that has a higher sampling frequency (500 Hz) to that of a lower sampling frequency (100 Hz). The signal depicted in the top subplot represents the actual high resolution, while that in the bottom subplot represents low resolution with fewer data points. It is useful to grasp how the signal will appear subsequently and how the important characteristics will continue to be present even though the number of samples is less after resampling. These are handy in signal processing when one has to keep or transmit data and at the same time not have to worry about seriously distorting the signal.
+
+**Figure 8:** Signal Plot for Original and Resampled Signal
+**Figure 9:** Detailed Signal Plot
+
+### Adjacency Matrix (Heatmap)
+
+The adjacency distance matrices are presented in the form of heat maps, which are quite helpful in visualizing the spatial relations and distances in the graph constituted by the nodes. These heatmaps incorporate the distances to scale where darker shades of the color represent smaller distances or perhaps strong associations, while the lighter shades represent larger distances or weak associations.
+
+**Figure 10:** Adjacency Matrix
+
+---
+
+*Image Format: Portable Network Graphic (PNG)*
+*Bits Per Pixel: 32*
+*Color: Truecolour with alpha*
+*Dimensions: 1342 x 523*
+*Interlaced: Yes*
+*XResolution: 144*
+*YResolution: 144*
+
+*Image Format: Portable Network Graphic (PNG)*
+*Bits Per Pixel: 32*
+*Color: Truecolour with alpha*
+*Dimensions: 1189 x 590*
+*Interlaced: Yes*
+*Software: Matplotlib version 3.7.1 https://matplotlib.org/*
+*XResolution: 100*
+*YResolution: 100*
+
+*Image Format: Portable Network Graphic (PNG)*
+*Bits Per Pixel: 32*
+*Color: Truecolour with alpha*
+*Dimensions: 1489 x 590*
+*Interlaced: Yes*
+*Software: Matplotlib version 3.7.1 https://matplotlib.org/*
+*XResolution: 100*
+*YResolution: 100*
+
+*Image Format: Portable Network Graphic (PNG)*
+*Bits Per Pixel: 32*
+*Color: Truecolour with alpha*
+*Dimensions: 784 x 865*
+*Interlaced: Yes*
+*XResolution: 144*
+*YResolution: 144*
