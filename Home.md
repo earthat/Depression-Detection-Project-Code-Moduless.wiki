@@ -37,25 +37,35 @@ The resting-state depression EEG dataset was obtained from the University of New
 
 These libraries address the preprocessing of EEG data starting from signal extraction, filtering, augmentation of the data, and data storing.
 
+![image](https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/e050ca5f-1679-4430-ba9b-9136a35d9729)
 **Figure 1:** Importing Libraries
+
+
 
 ### Signal Extraction
 
 The `SignalExtraction` class contains methods for pre-processing EEG data along with other data included with the signal. CDSs fulfill several significant functions associated with the processing of several kinds of important data. The `fn_signal_extraction_openneuro` and `fn_signal_extraction_predict_d006` functions convert the EEG data from the MATLAB (`*.mat`) files into NumPy variables concerning the signal tolerance with respect to the file arrangement as well as selected channels. Ultimately, in the `fn_label_extraction_openneuro` function, there is a special DataFrame which parses the BDI scores and labels with the help of the number of the participant. A `read_mat_iterator` and a `read_mne_iterator` methods construct the common recorders for MATLAB and MNE files by folders. They use `scipy.io.loadmat`, `mne.Signals`. The loaded raw EEG signals are processed using `load()` while the signals' metadata and BDI labels of the subjects are obtained through the `read.csv()` function from the `pd` package. Regarding the second part of input data, the following methods are used to extract the participant information and the electrode coordinates from the metadata files, namely `participants.tsv` and `electrodes.tsv`. In the process of data acquisition and analysis in psychiatry and EEG, fault handling during the processing is based on the try-except blocks, resulting in rich experience gained in the usage of the described system.
 
+![image](https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/c37214ba-bd80-4403-b5da-533f286a8f5f)
 **Figure 2:** Pre-Processing for Signal Extraction
+
 
 ### Signal Processing
 
 The `SignalProcessing` class is responsible for the raw EEG data and metadata processing. To remove the undesired frequency components from the stream, it provides bandpass and notch filtration techniques. Thus, the method called `resample` reduces the computing effort as the signal is brought down to a lower frequency, and therefore, a considerable amount of information is not lost. Data augmentation transforms signal data into higher-order tensors for analysis. The `tensor_generator` method segments signals into time slices then arranges the data into tensors for further analysis. Given that we want to achieve uniform analysis, distance matrices are computed from the electrode coordinate data by the `AdjMatrix` method and then normalized. The `to_bdi_label` technique converts the obtained BDI scores into categorical labels, which are useful for categorization. Last but not least, the `to_h5` method effectively stores and re-imports pre-processed data I/O: subject ID, signal arrays, labels, and frequencies with HDF5 format. The former methods help in the preparation of the EEG data for either machine learning modeling or for statistical analysis of mental health facets.
 
+![image](https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/41b72faa-439a-4523-8f0c-5a51df1466d9)
 **Figure 3:** Pre-Processing for Signal
+
+
 
 ### Data Preparation for Model Training
 
 The `TrainingData` class is responsible for making training data ready for the training of machine learning models; it transforms pre-processed EEG signals into training data tuples. The `signal_to_trainingData` method unpacks each signal tuple; this tuple contains the subject ID, processed signal slices, emitted adjacency distance matrix, BDI score, and BDI label. It walks through each slice of the signal, pairing it with the adjacency matrix and the BDI label, and making a tuple of it. This makes certain that each signal slice corresponds with its right metadata to make it easier to use methods of supervised learning. `signal_to_trainingData` is utilized for traversing the signal tuples by `trainingData_iterator` in a list. Altogether these methods help prepare EEG data to enhance the training process.
 
+![image](https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/7930eb29-fdb9-427a-873d-46d87456557b)
 **Figure 4:** Pre-Processing Data for Model Training
+
 
 ## Data Visualizations
 
@@ -63,65 +73,49 @@ The `TrainingData` class is responsible for making training data ready for the t
 
 It takes a dataset X, gets BDI labels along with adjacency matrices and signal slices of the data, and only after that explores and describes the distribution of the BDI labels. The respective elements of the tuples in X, notably the BDI labels, are the parameters considered in creating the distribution plot.
 
+![image](https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/2500dd68-df18-4857-a638-258a2b56973e)
 **Figure 5:** Plot for Distribution of BDI Labels
+
 
 ### Bandpass Filtering
 
 The plots show the impact of bandpass filtering to a synthetic signal. The original signal refers to the raw data obtained from the instrument under test, while the filtered signal refers to the desired band signal of 1 Hz to 50 Hz, leaving out all the high-frequency noise and other unwanted high-frequency signals which are not relevant to the analysis.
 
+![image](https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/02ea449a-01b3-4408-bca8-3972d0de221d)
 **Figure 6:** Bandpass Filtering for Original and Filtered Signal
+
 
 ### Notch Filter
 
 The time domain graph shows the timeline of the original signal waveform and the notched signal waveform. Applying the notch filter for the 50 Hz removes the peak of the signal almost completely, thus cleaning the signal from the 50 Hz interference. The other Notch filter frequency response graph depicts the magnitude response of the notch filter. It learns how the filter works by reducing the specified frequencies. As for 50 Hz, one can see on the plot that this filter effectively reduces this specific frequency as other frequencies seem nearly unchanged.
 
+![image](https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/f50cd870-d993-45b0-93ab-2e5451c4ccd3)
 **Figure 7:** Notch Filter with respect to amplitude and Frequency
+
+
 
 ### Signal Plot
 
 These plots demonstrate the method of downsampling a signal that has a higher sampling frequency (500 Hz) to that of a lower sampling frequency (100 Hz). The signal depicted in the top subplot represents the actual high resolution, while that in the bottom subplot represents low resolution with fewer data points. It is useful to grasp how the signal will appear subsequently and how the important characteristics will continue to be present even though the number of samples is less after resampling. These are handy in signal processing when one has to keep or transmit data and at the same time not have to worry about seriously distorting the signal.
 
+![image](https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/571d966a-e4b1-41f4-acbe-ba98d4cca5c4)
+
 **Figure 8:** Signal Plot for Original and Resampled Signal
+
+![image](https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/58183c3d-f3cc-46d2-a1b6-412bca85fef6)
+
 **Figure 9:** Detailed Signal Plot
 
 ### Adjacency Matrix (Heatmap)
 
 The adjacency distance matrices are presented in the form of heat maps, which are quite helpful in visualizing the spatial relations and distances in the graph constituted by the nodes. These heatmaps incorporate the distances to scale where darker shades of the color represent smaller distances or perhaps strong associations, while the lighter shades represent larger distances or weak associations.
 
+![image](https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/0b824b5f-3daa-4644-8d7b-f21cba400eac)
 **Figure 10:** Adjacency Matrix
+
 
 ---
 
-*Image Format: Portable Network Graphic (PNG)*
-*Bits Per Pixel: 32*
-*Color: Truecolour with alpha*
-*Dimensions: 1342 x 523*
-*Interlaced: Yes*
-*XResolution: 144*
-*YResolution: 144*
 
-*Image Format: Portable Network Graphic (PNG)*
-*Bits Per Pixel: 32*
-*Color: Truecolour with alpha*
-*Dimensions: 1189 x 590*
-*Interlaced: Yes*
-*Software: Matplotlib version 3.7.1 https://matplotlib.org/*
-*XResolution: 100*
-*YResolution: 100*
 
-*Image Format: Portable Network Graphic (PNG)*
-*Bits Per Pixel: 32*
-*Color: Truecolour with alpha*
-*Dimensions: 1489 x 590*
-*Interlaced: Yes*
-*Software: Matplotlib version 3.7.1 https://matplotlib.org/*
-*XResolution: 100*
-*YResolution: 100*
 
-*Image Format: Portable Network Graphic (PNG)*
-*Bits Per Pixel: 32*
-*Color: Truecolour with alpha*
-*Dimensions: 784 x 865*
-*Interlaced: Yes*
-*XResolution: 144*
-*YResolution: 144*
