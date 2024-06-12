@@ -120,6 +120,7 @@ The adjacency distance matrices are presented in the form of heat maps, which ar
 
 
 <img src="https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/0b824b5f-3daa-4644-8d7b-f21cba400eac"  width="400" height="400">
+
 **Figure 10:** Adjacency Matrix
 
 
