@@ -51,7 +51,7 @@ The `SignalExtraction` class contains methods for pre-processing EEG data along 
 
 ![image]()
 
-<img src="https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/c37214ba-bd80-4403-b5da-533f286a8f5f"  width="800" height="900">
+<img src="https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/c37214ba-bd80-4403-b5da-533f286a8f5f"  width="800" height="800">
 
 **Figure 2:** Pre-Processing for Signal Extraction
 
