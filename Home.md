@@ -40,6 +40,7 @@ These libraries address the preprocessing of EEG data starting from signal extra
 <img src="https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/e050ca5f-1679-4430-ba9b-9136a35d9729">
 <br>
 <br>
+
 **Figure 1:** Importing Libraries
 
 
