@@ -106,9 +106,10 @@ The time domain graph shows the timeline of the original signal waveform and the
 
 These plots demonstrate the method of downsampling a signal that has a higher sampling frequency (500 Hz) to that of a lower sampling frequency (100 Hz). The signal depicted in the top subplot represents the actual high resolution, while that in the bottom subplot represents low resolution with fewer data points. It is useful to grasp how the signal will appear subsequently and how the important characteristics will continue to be present even though the number of samples is less after resampling. These are handy in signal processing when one has to keep or transmit data and at the same time not have to worry about seriously distorting the signal.
 
-![image](https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/571d966a-e4b1-41f4-acbe-ba98d4cca5c4)
 
+![download_filtered](https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/387d2e82-9723-40ec-a9a6-69487d9cb394)
 **Figure 8:** Signal Plot for Original and Resampled Signal
+
 
 ![image](https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/58183c3d-f3cc-46d2-a1b6-412bca85fef6)
 
