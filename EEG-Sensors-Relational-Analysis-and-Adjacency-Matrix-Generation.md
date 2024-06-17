@@ -1,4 +1,3 @@
-```markdown
 # EEG Sensors Relational Analysis and Adjacency Matrix Generation
 
 ## 1. Introduction
@@ -56,4 +55,3 @@ The `Main_Model` class is a PyTorch module that represents a batch-processing
  model for graph classification provided in Figure 7. It initializes a `GraphTopologyMaxPooling_Model` for each graph in the batch. In the `forward` method, it iterates over the batch, applies the max pooling model to each graph's input sequence and adjacency matrix to get a logit, and appends the logit to a list. It then stacks the logits into a tensor along the batch dimension to get a logit vector, which is returned. This model can be used for batch processing of graph classification tasks.
 
 ![Figure 7: Batch Processing model](figure7.png)
-```
