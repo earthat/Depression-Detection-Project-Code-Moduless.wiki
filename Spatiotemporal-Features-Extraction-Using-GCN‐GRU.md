@@ -32,16 +32,19 @@ In order to enhance the model's ability to extract features, we propose the inco
 
 The code given in Figure 1 implements a Graph Convolutional Network (GCN) layer. It's built-in as a subclass of `nn.Module`, the `GCN_Layer` class for the neural network layer of the graph. To do that, the module defines the W matrix of size `input_dim` by `output_dim` with Xavier uniform errors. The forward method takes an input feature matrix `x` and an adjacency matrix, and calculates the matrix multiplication, which includes the adjacency matrix, the input features, and the weight matrix (AXW). Subsequently applied on that, there is a rectifying activation function known as ReLU, and afterwards there comes dropout with `dropout_prob` probability before it gives the final output. This way, when boosting the characteristics, the process occurs by way of adjacency matrix and does not take much time.
 
+![image](https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/175c0aaf-e1e3-44cf-a3de-46a126e15497)
 **Figure 1: Graph Convolutional Network (GCN) Layer**
 
 A GCN model is illustrated in Figure 2 trained under the PyTorch environment. The `GCN_Model` class is designed to build graph convolutional neural networks since it is a subclass of the `nn package. Module` and it forms a list, the `gcn_layers` has dimensions as `node_features_dim` and `hidden_dim` while initialization. The `create_gcn_layer` function is used to create each of the GCN layers. The forward technique feeds the input features as well as an adjustable adjacency matrix through a series of GCN layers step by step. The given layer’s outcome is stored in the layers list for the next layer to reuse if required in its operation. Finally, after passing through all the layers, the final output is computed by sum product along a dimension of 1 of all the layers.
 
+![image](https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/1c21991f-23c7-42b5-b9f8-b7297c925107)
 **Figure 2: Graph Convolutional Network (GCN) Model**
 
 However, a Gated Recurrent Unit (GRU) cell is described in Figure 3 below. The `GRU_Cell` class is a subclass of `nn.Module`, it is a recurrent neural network cell that operates in both the forward and the backward direction. This defines the weight matrices and bias vectors for the reset gate (`Wr_x`, `Wr_h`, `br`), the update gate (`Wu_x`, `Wu_h`, `bu`), as well as the candidate hidden state (`Wc_x`, `Wc_h`, `bc`). To implement the forward method, one needs to input feature vector at current time `t_0` and a hidden state of time `t_1`. The reset gate `r_t_0`, the update gate `u_t_0` besides the candidate concealed state `c_t_0` gets computed using sigmoid or tanh activation function. Finally, it determines the concealed state at time `t_0` through a first-order linear interpolation of the previous concealed state and the possible concealed state, controlled by the update gate.
 
+![image](https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/600b5077-4b7d-41ad-a852-bcea1b0b1bea)
 **Figure 3: Gated Recurrent Unit (GRU) cell**
 
 Next, in Figure 4, the Gated Recurrent Unit (GRU) architecture is described to operate data with graph topology. The `GRU_Model` class is a class which becomes a subclass of `nn.Module` and it initializes many layers: a first adjacency matrix layer as part of the AGTG model, a GCN model layer, a GRU cell layer and `H_0`, the first hidden state which is set to zero. The forward method requires as input an input sequence and a matrix of adjacency. In the case of using the AGTG layer for every time step of the sequence, it determines an adaptive adjacency matrix. It then feeds the input features and the learnable adaptive adjacency matrix to the GCN model to get an embedding in the graph structure. Lastly, it determines the new hidden state through the GRU cell. Thus, the output is made of the final hidden state and the final adaptive adjacency matrix.
-
-**
+![image](https://github.com/earthat/Depression-Detection-Project-Code-Moduless/assets/104206237/ef27fdb5-1aa9-4579-ac74-2341b64c0218)
+**Figure 4: Gated Recurrent Unit (GRU) architecture** 
