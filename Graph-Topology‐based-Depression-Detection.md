@@ -28,7 +28,9 @@ The Adaptive Network Topology Generation (AGTG) module creates the connections b
 
 Initially, we present a universal graph adjacency matrix \(A_{com}\) that represents the overall connectivity state of brain networks based on distance. The calculation involves determining the spatial distance between different electrodes and expressing it in the following manner (eq-1).
 
-\[A_{com} = \{A|A_{ij} = \text{norm(dis}(i,j))\},(i,j = 1,2,….,E)\] (1)
+\[
+   A_{com} = \{A | A_{ij} = \text{norm}(\text{dis}(i,j))\}, \quad (i,j = 1,2, \ldots, E)
+   \]
 
 In the present scenario, the term *norm* refers to the normalization function, while *dis(i,j)* reflects the Euclidean distance between electrodes i and j based on the EEG electrode location. The symbol *E* represents the number of nodes in the network structure, specifically the number of EEG channels.
 
