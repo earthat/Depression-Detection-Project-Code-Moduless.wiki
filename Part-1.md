@@ -1,4 +1,4 @@
-# Depression Detection Using EEG by Advanced Graphical Deep Learning
+# Depression Detection Using EEG by Advanced Graphical Deep Learning-Data Preprocessing (part1)
 
 ## Introduction
 
